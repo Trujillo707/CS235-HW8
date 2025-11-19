@@ -100,12 +100,12 @@ class imageComponent extends JComponent
 // Separate class for the window
 class AppFrame extends JFrame {
 
-    private final JButton btnOne = new JButton("Add Houses");
-    private final JButton btnTwo = new JButton("Add Farm");
-    private final JButton btnThree = new JButton("Add Figs");
-    private final JButton btnFour = new JButton("Add Olives");
-    private final JButton btnFive = new JButton("Add Potatoes");
-    //private final JButton btnSix = new JButton("Sell");
+    private final JButton houseButton = new JButton("Add Houses");
+    private final JButton farmButton = new JButton("Add Farm");
+    private final JButton figsButton = new JButton("Add Figs");
+    private final JButton olivesButton = new JButton("Add Olives");
+    private final JButton potatoButton = new JButton("Add Potatoes");
+    //private final JButton sellButton = new JButton("Sell");
 
 
     private final JLabel label1 = new JLabel("Money: 0");
@@ -123,7 +123,7 @@ class AppFrame extends JFrame {
     private int oliveGrovesCount = 0;
     private int potatoFieldCount = 0; 
         
-    private workerThread worker;
+    private WorkerThread worker;
 
     AppFrame() {
         
@@ -140,11 +140,11 @@ class AppFrame extends JFrame {
 
         // Center panel: buttons
         JPanel center = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
-        center.add(btnOne);
-        center.add(btnTwo);
-        center.add(btnThree);
-        center.add(btnFour);
-        center.add(btnFive);
+        center.add(houseButton);
+        center.add(farmButton);
+        center.add(figsButton);
+        center.add(olivesButton);
+        center.add(potatoButton);
         //center.add(btnSix);
 
         // Bottom panel: add an image
@@ -157,14 +157,14 @@ class AppFrame extends JFrame {
 
         wireEvents();
 
-        worker = new workerThread(this, village);
+        worker = new WorkerThread(this, village);
         worker.start();
         
     }
 
     private void wireEvents() {
         // Button 1 click
-        btnOne.addActionListener((ActionEvent event) -> {
+        houseButton.addActionListener((ActionEvent event) -> {
             
             houseCount++;
             //label1.setText("Houses: " + count1); 
@@ -174,7 +174,7 @@ class AppFrame extends JFrame {
         });
 
         // Button 2 click
-        btnTwo.addActionListener((ActionEvent event) -> {
+        farmButton.addActionListener((ActionEvent event) -> {
             
             farmCount++;
             //label2.setText("Farms: " + count2);    
@@ -185,7 +185,7 @@ class AppFrame extends JFrame {
         });
 
         // Button 3 click
-        btnThree.addActionListener((ActionEvent event) -> {
+        figsButton.addActionListener((ActionEvent event) -> {
             
             figOrchardCount++;
             //label3.setText("Fig Orchards: " + count3);    
@@ -196,7 +196,7 @@ class AppFrame extends JFrame {
         });
 
         // Button 4 click
-        btnFour.addActionListener((ActionEvent event) -> {
+        olivesButton.addActionListener((ActionEvent event) -> {
             
             oliveGrovesCount++;
             //label4.setText("Olive Groves: " + count4);    
@@ -207,7 +207,7 @@ class AppFrame extends JFrame {
         });
         
         // Button 5 click
-        btnFive.addActionListener((ActionEvent event) -> {
+        potatoButton.addActionListener((ActionEvent event) -> {
             
             potatoFieldCount++;
             //label5.setText("Potato Fields: " + count5);    
@@ -313,13 +313,13 @@ class villageData{
 }
 
 
-class workerThread extends Thread{
+class WorkerThread extends Thread{
     private villageData village;
     private AppFrame frame;
 
-    public workerThread(){}
+    public WorkerThread(){}
         
-    public workerThread(AppFrame frame, villageData village){
+    public WorkerThread(AppFrame frame, villageData village){
         this.frame = frame;
         this.village = village;
     }
